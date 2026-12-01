@@ -1,5 +1,5 @@
 const LANGUAGE_STORAGE_KEY = "turtlebench-language";
-const DATA_CACHE_BUSTER = "chart3-20261201T073319Z";
+const DATA_CACHE_BUSTER = "chart4-20261201T080207Z";
 
 const MESSAGES = {
   zh: {
@@ -644,23 +644,26 @@ export function formatChartDetails(row, axis, providers = [row], scoreMode = "su
   };
 }
 
-function positionChartTooltip(host, tooltip, clientX, clientY) {
+function positionChartTooltip(host, tooltip, anchorRect) {
   const hostRect = host.getBoundingClientRect();
-  const tooltipRect = tooltip.getBoundingClientRect();
-  const padding = 10;
-  const offset = 14;
-  const preferredLeft = clientX - hostRect.left + offset;
-  const preferredTop = clientY - hostRect.top + offset;
-  const left = Math.min(
-    Math.max(padding, preferredLeft),
-    Math.max(padding, hostRect.width - tooltipRect.width - padding),
-  );
-  const top = Math.min(
-    Math.max(padding, preferredTop),
-    Math.max(padding, hostRect.height - tooltipRect.height - padding),
-  );
-  tooltip.style.left = `${left}px`;
-  tooltip.style.top = `${top}px`;
+  const padding = 8;
+  const offset = 12;
+  const scrollLeft = host.scrollLeft || 0;
+  const scrollTop = host.scrollTop || 0;
+  const tooltipWidth = tooltip.offsetWidth || 210;
+  const tooltipHeight = tooltip.offsetHeight || 56;
+  const anchorX = (anchorRect?.left ?? 0) + (anchorRect?.width ?? 0) / 2 - hostRect.left + scrollLeft;
+  const anchorY = (anchorRect?.top ?? 0) + (anchorRect?.height ?? 0) / 2 - hostRect.top + scrollTop;
+  const minLeft = scrollLeft + padding;
+  const maxLeft = Math.max(minLeft, scrollLeft + hostRect.width - tooltipWidth - padding);
+  const minTop = scrollTop + padding;
+  const maxTop = Math.max(minTop, scrollTop + hostRect.height - tooltipHeight - padding);
+  let left = anchorX + offset;
+  if (left > maxLeft) left = anchorX - tooltipWidth - offset;
+  let top = anchorY - tooltipHeight - offset;
+  if (top < minTop) top = anchorY + offset;
+  tooltip.style.left = `${Math.min(Math.max(minLeft, left), maxLeft)}px`;
+  tooltip.style.top = `${Math.min(Math.max(minTop, top), maxTop)}px`;
   tooltip.style.right = "auto";
 }
 
@@ -699,17 +702,12 @@ function renderChartTooltip(
     tooltip.append(line);
   });
   tooltip.hidden = false;
-  if (pointerEvent && Number.isFinite(pointerEvent.clientX) && Number.isFinite(pointerEvent.clientY)) {
-    positionChartTooltip(host, tooltip, pointerEvent.clientX, pointerEvent.clientY);
-  } else if (anchorElement) {
-    const anchorRect = anchorElement.getBoundingClientRect();
-    positionChartTooltip(
-      host,
-      tooltip,
-      anchorRect.left + anchorRect.width / 2,
-      anchorRect.top + anchorRect.height / 2,
-    );
-  }
+  const anchorRect = anchorElement
+    ? anchorElement.getBoundingClientRect()
+    : (pointerEvent && Number.isFinite(pointerEvent.clientX)
+      ? { left: pointerEvent.clientX, top: pointerEvent.clientY, width: 0, height: 0 }
+      : null);
+  if (anchorRect) positionChartTooltip(host, tooltip, anchorRect);
 }
 
 function hideChartTooltip(host) {
@@ -884,7 +882,7 @@ function renderChart(models, axis, scoreMode = "subjective") {
         y1: y(scoreForRow(from, scoreMode)),
         x2: x(chartMetric(to, axis)),
         y2: y(scoreForRow(to, scoreMode)),
-        class: "series-line",
+        class: axis === "price" && Number(chartMetric(to, axis)) === 0 ? "series-line is-free" : "series-line",
         "data-company": company,
         "data-series": chartSeriesKey(to),
         stroke: companyColor(company),
@@ -900,13 +898,14 @@ function renderChart(models, axis, scoreMode = "subjective") {
     const familyItems = chartFamilies.get(chartFamilyKey(model)) || [model];
     const xPosition = x(chartMetric(model, axis));
     const yPosition = y(scoreForRow(model, scoreMode));
+    const freeModel = axis === "price" && Number(chartMetric(model, axis)) === 0;
     const point = svgElement("circle", {
       cx: xPosition,
       cy: yPosition,
       r: 7,
       fill: companyColor(company),
       opacity: reasoningOpacity(familyItems, model),
-      class: "chart-point",
+      class: freeModel ? "chart-point is-free" : "chart-point",
       "data-company": company,
       "data-series": chartSeriesKey(model),
       tabindex: 0,
@@ -936,7 +935,7 @@ function renderChart(models, axis, scoreMode = "subjective") {
       }
     });
     svg.append(point);
-    pointNodes.push({ model, point, xPosition, yPosition, company });
+    pointNodes.push({ model, point, xPosition, yPosition, company, freeModel });
   });
 
   const familyBest = new Map();
@@ -954,7 +953,7 @@ function renderChart(models, axis, scoreMode = "subjective") {
   const labelAscent = 11;
   [...pointNodes]
     .sort((left, right) => left.yPosition - right.yPosition || left.xPosition - right.xPosition)
-    .forEach(({ model, xPosition, yPosition, company }) => {
+    .forEach(({ model, xPosition, yPosition, company, freeModel }) => {
       if (!labeledSeries.has(chartSeriesKey(model))) return;
       const text = splitDisplayName(String(model.name ?? "")).model || model.model || "";
       if (!text) return;
@@ -993,7 +992,7 @@ function renderChart(models, axis, scoreMode = "subjective") {
       const labelElement = svgElement("text", {
         x: target.left,
         y: target.baseline,
-        class: "chart-point-label",
+        class: freeModel ? "chart-point-label is-free" : "chart-point-label",
         "data-company": company,
         "data-series": chartSeriesKey(model),
       });

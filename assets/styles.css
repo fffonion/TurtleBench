@@ -732,6 +732,18 @@ footer a {
   }
 }
 
+.chart-point.is-free {
+  opacity: 0.42;
+}
+
+.chart-point-label.is-free {
+  opacity: 0.5;
+}
+
+.series-line.is-free {
+  opacity: 0.28;
+}
+
 .chart-point.is-dimmed,
 .series-line.is-dimmed,
 .chart-point-label.is-dimmed {
@@ -739,6 +751,7 @@ footer a {
 }
 
 .chart-point.is-company-active,
-.series-line.is-company-active {
+.series-line.is-company-active,
+.chart-point-label.is-company-active {
   opacity: 1;
 }
