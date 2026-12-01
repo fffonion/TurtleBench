@@ -1,5 +1,5 @@
 const LANGUAGE_STORAGE_KEY = "turtlebench-language";
-const DATA_CACHE_BUSTER = "retract-20261127T194608Z";
+const DATA_CACHE_BUSTER = "chart-20261201T071905Z";
 
 const MESSAGES = {
   zh: {
@@ -68,6 +68,9 @@ const MESSAGES = {
     effortHigh: "high",
     effortMax: "max",
     effortXhigh: "xhigh",
+    company: "公司",
+    allCompanies: "全部",
+    companyFilterHint: "悬停高亮，点击筛选该公司的模型",
   },
   en: {
     documentTitle: "TurtleBench · Turtle Soup Model Benchmark",
@@ -135,6 +138,9 @@ const MESSAGES = {
     effortHigh: "high",
     effortMax: "max",
     effortXhigh: "xhigh",
+    company: "Company",
+    allCompanies: "All",
+    companyFilterHint: "Hover to highlight, click to filter a company",
   },
 };
 
@@ -531,6 +537,73 @@ function svgElement(name, attributes = {}) {
   return element;
 }
 
+const COMPANY_COLORS = new Map([
+  ["OpenAI", "#0f4c81"],
+  ["Anthropic", "#7a4ea3"],
+  ["Google", "#1a73e8"],
+  ["xAI", "#8e2f5f"],
+  ["Meta", "#1668b3"],
+  ["DeepSeek", "#c2553d"],
+  ["Z.AI", "#4f6b3d"],
+  ["Alibaba", "#8a5a2b"],
+  ["MiniMax", "#0f766e"],
+  ["Xiaomi", "#0b7f8c"],
+  ["Tencent", "#1d6fbf"],
+  ["Baidu", "#2f5d8f"],
+  ["SenseNova", "#b5453a"],
+  ["StepFun", "#a8621a"],
+  ["Meituan", "#b8860b"],
+  ["NVIDIA", "#4c7a34"],
+  ["Cohere", "#4a5d7e"],
+  ["Reflection AI", "#7b5ea7"],
+  ["Thinking Machines", "#2f7d6f"],
+  ["Dots Studio", "#946b3a"],
+  ["Agnes AI", "#a0446b"],
+  ["Undisclosed", "#8a8f98"],
+]);
+
+export function companyOf(model) {
+  const value = String(model?.company ?? "").trim();
+  return value || translate("unknown");
+}
+
+function companyColor(company) {
+  if (COMPANY_COLORS.has(company)) return COMPANY_COLORS.get(company);
+  let hash = 0;
+  for (const character of String(company)) hash = (hash * 31 + character.codePointAt(0)) >>> 0;
+  return FALLBACK_FAMILY_COLORS[hash % FALLBACK_FAMILY_COLORS.length];
+}
+
+function logTickValues(minValue, maxValue) {
+  const ticks = [];
+  const start = Math.floor(Math.log10(minValue));
+  const end = Math.ceil(Math.log10(maxValue));
+  for (let exponent = start; exponent <= end; exponent += 1) {
+    for (const step of [1, 2, 5]) {
+      const value = step * 10 ** exponent;
+      if (value >= minValue && value <= maxValue) ticks.push(Number(value.toPrecision(3)));
+    }
+  }
+  return ticks.length >= 2 ? ticks : [minValue, maxValue];
+}
+
+function logTickLabel(value) {
+  if (value >= 1) return `$${Number(value.toFixed(value < 10 ? 1 : 0))}`;
+  return `$${Number(value.toPrecision(2))}`;
+}
+
+function estimateLabelWidth(text) {
+  let width = 0;
+  for (const character of String(text)) {
+    width += character.codePointAt(0) > 0x2e80 ? 11.5 : 6.3;
+  }
+  return width;
+}
+
+function chartSeriesKey(model) {
+  return `${chartFamilyKey(model)}|${model?.reasoning_effort || ""}`;
+}
+
 function colorMap(models) {
   const families = [...new Set(models.map((model) => chartFamilyKey(model)))];
   return new Map(families.map((family) => [family, colorForFamily(family)]));
@@ -687,10 +760,12 @@ function renderChart(models, axis, scoreMode = "subjective") {
   const host = document.querySelector("#chart");
   host.replaceChildren();
   const candidates = models.filter((model) => isPlottable(model, axis, scoreMode));
-  const plotted = [...groupByVariant(candidates).values()].map((providers) => ({
-    model: chartRepresentative(providers, scoreMode),
-    providers,
-  }));
+  const plotted = [...groupByVariant(candidates).values()]
+    .map((providers) => ({
+      model: chartRepresentative(providers, scoreMode),
+      providers,
+    }))
+    .filter((entry) => entry.model);
   if (!plotted.length) {
     const empty = document.createElement("p");
     empty.className = "empty-state";
@@ -699,18 +774,31 @@ function renderChart(models, axis, scoreMode = "subjective") {
     return;
   }
 
-  const width = 900;
-  const height = 500;
-  const margin = { top: 42, right: 30, bottom: 72, left: 72 };
+  const width = 1180;
+  const height = 620;
+  const margin = { top: 26, right: 208, bottom: 62, left: 76 };
   const plotWidth = width - margin.left - margin.right;
   const plotHeight = height - margin.top - margin.bottom;
+
+  const useLog = axis === "price";
   const xValues = plotted.map(({ model }) => chartMetric(model, axis));
-  const maxX = Math.max(...xValues, 1) * 1.12;
-  const minScore = Math.min(...plotted.map(({ model }) => scoreForRow(model, scoreMode)));
-  const maxScore = Math.max(...plotted.map(({ model }) => scoreForRow(model, scoreMode)));
-  const yMin = Math.max(0, Math.floor((minScore - 8) / 10) * 10);
-  const yMax = Math.min(100, Math.max(yMin + 10, Math.ceil((maxScore + 5) / 10) * 10));
-  const x = (value) => margin.left + (value / maxX) * plotWidth;
+  const positive = xValues.filter((value) => Number.isFinite(value) && value > 0);
+  const rawMin = positive.length ? Math.min(...positive) : 1;
+  const rawMax = Math.max(...xValues.filter(Number.isFinite), rawMin);
+  const xMin = useLog ? Math.max(rawMin * 0.55, 0.001) : 0;
+  const xMax = useLog ? Math.max(rawMax * 1.7, xMin * 10) : rawMax * 1.12 || 1;
+  const logMin = Math.log10(xMin);
+  const logSpan = Math.max(Math.log10(xMax) - logMin, 0.0001);
+  const x = (value) => {
+    const numeric = Number(value);
+    if (!useLog) return margin.left + (numeric / xMax) * plotWidth;
+    const clamped = Math.max(Number.isFinite(numeric) ? numeric : xMin, xMin);
+    return margin.left + ((Math.log10(clamped) - logMin) / logSpan) * plotWidth;
+  };
+
+  const scores = plotted.map(({ model }) => scoreForRow(model, scoreMode));
+  const yMin = Math.max(0, Math.floor((Math.min(...scores) - 8) / 10) * 10);
+  const yMax = Math.min(100, Math.max(yMin + 10, Math.ceil((Math.max(...scores) + 5) / 10) * 10));
   const y = (value) => margin.top + (1 - (value - yMin) / (yMax - yMin)) * plotHeight;
 
   const svg = svgElement("svg", {
@@ -725,64 +813,84 @@ function renderChart(models, axis, scoreMode = "subjective") {
   for (let index = 0; index <= 5; index += 1) {
     const yValue = yMin + ((yMax - yMin) * index) / 5;
     const yPosition = y(yValue);
-    svg.append(svgElement("line", { x1: margin.left, y1: yPosition, x2: width - margin.right, y2: yPosition, class: "grid-line" }));
-    const label = svgElement("text", { x: margin.left - 14, y: yPosition + 4, class: "axis-tick", "text-anchor": "end" });
+    svg.append(svgElement("line", {
+      x1: margin.left, y1: yPosition, x2: width - margin.right, y2: yPosition, class: "grid-line",
+    }));
+    const label = svgElement("text", {
+      x: margin.left - 14, y: yPosition + 4, class: "axis-tick", "text-anchor": "end",
+    });
     label.textContent = yValue.toFixed(0);
     svg.append(label);
   }
-  for (let index = 0; index <= 4; index += 1) {
-    const value = (maxX * index) / 4;
+  const xTicks = useLog
+    ? logTickValues(xMin, xMax)
+    : [0, 1, 2, 3, 4].map((index) => (xMax * index) / 4);
+  xTicks.forEach((value) => {
     const xPosition = x(value);
-    svg.append(svgElement("line", { x1: xPosition, y1: margin.top, x2: xPosition, y2: height - margin.bottom, class: "grid-line vertical" }));
-    const label = svgElement("text", { x: xPosition, y: height - margin.bottom + 30, class: "axis-tick", "text-anchor": "middle" });
-    label.textContent = chartLabel(value, axis);
+    svg.append(svgElement("line", {
+      x1: xPosition, y1: margin.top, x2: xPosition, y2: height - margin.bottom,
+      class: "grid-line vertical",
+    }));
+    const label = svgElement("text", {
+      x: xPosition, y: height - margin.bottom + 26, class: "axis-tick", "text-anchor": "middle",
+    });
+    label.textContent = useLog ? logTickLabel(value) : chartLabel(value, axis);
     svg.append(label);
-  }
+  });
 
-  const yTitle = svgElement("text", { x: margin.left, y: 22, class: "axis-title" });
+  const yTitle = svgElement("text", { x: margin.left, y: 16, class: "axis-title" });
   yTitle.textContent = scoreLabel(scoreMode);
   svg.append(yTitle);
-  const xTitle = svgElement("text", { x: margin.left + plotWidth / 2, y: height - 16, class: "axis-title", "text-anchor": "middle" });
+  const xTitle = svgElement("text", {
+    x: margin.left + plotWidth / 2, y: height - 12, class: "axis-title", "text-anchor": "middle",
+  });
   xTitle.textContent = axis === "price" ? translate("priceAxis") : translate("timeAxis");
   svg.append(xTitle);
 
-  const colors = colorMap(models);
+  const companies = [...new Set(plotted.map(({ model }) => companyOf(model)))].sort((left, right) => (
+    left.localeCompare(right, undefined, { numeric: true, sensitivity: "base" })
+  ));
+  const companyIndex = new Map(companies.map((company) => [company, company]));
+
   const chartFamilies = groupByChartFamily(plotted.map(({ model }) => model));
   chartFamilies.forEach((items) => {
-    const family = chartFamilyKey(items[0]);
     for (let index = 0; index < items.length - 1; index += 1) {
       const from = items[index];
       const to = items[index + 1];
+      const company = companyOf(to);
       svg.append(svgElement("line", {
         x1: x(chartMetric(from, axis)),
         y1: y(scoreForRow(from, scoreMode)),
         x2: x(chartMetric(to, axis)),
         y2: y(scoreForRow(to, scoreMode)),
         class: "series-line",
-        "data-chart-family": family,
-        stroke: colors.get(family),
-        "stroke-opacity": reasoningOpacity(items, to),
+        "data-company": company,
+        "data-series": chartSeriesKey(to),
+        stroke: companyColor(company),
+        "stroke-opacity": reasoningOpacity(items, to) * 0.55,
       }));
     }
   });
 
   let pinnedModel = null;
+  const pointNodes = [];
   plotted.forEach(({ model, providers }) => {
-    const family = chartFamilyKey(model);
-    const familyItems = chartFamilies.get(family) || [model];
+    const company = companyOf(model);
+    const familyItems = chartFamilies.get(chartFamilyKey(model)) || [model];
     const xPosition = x(chartMetric(model, axis));
     const yPosition = y(scoreForRow(model, scoreMode));
     const point = svgElement("circle", {
       cx: xPosition,
       cy: yPosition,
-      r: 6.5,
-      fill: colors.get(family),
+      r: 7,
+      fill: companyColor(company),
       opacity: reasoningOpacity(familyItems, model),
       class: "chart-point",
-      "data-chart-family": family,
+      "data-company": company,
+      "data-series": chartSeriesKey(model),
       tabindex: 0,
       role: "button",
-      "aria-label": `${formatChartName(model)} · ${translate("providers", { count: providers.length })}`,
+      "aria-label": `${formatChartName(model)} · ${company} · ${translate("providers", { count: providers.length })}`,
     });
     point.addEventListener("pointerenter", (event) => renderChartTooltip(host, model, axis, providers, scoreMode, event, point));
     point.addEventListener("pointermove", (event) => renderChartTooltip(host, model, axis, providers, scoreMode, event, point));
@@ -807,19 +915,139 @@ function renderChart(models, axis, scoreMode = "subjective") {
       }
     });
     svg.append(point);
+    pointNodes.push({ model, point, xPosition, yPosition, company });
   });
+
+  const familyBest = new Map();
+  pointNodes.forEach((node) => {
+    const family = chartFamilyKey(node.model);
+    const best = familyBest.get(family);
+    if (!best || scoreForRow(node.model, scoreMode) > scoreForRow(best.model, scoreMode)) {
+      familyBest.set(family, node);
+    }
+  });
+  const labeledSeries = new Set([...familyBest.values()].map((node) => chartSeriesKey(node.model)));
+
+  const placed = [];
+  const labelHeight = 16;
+  const labelAscent = 11;
+  [...pointNodes]
+    .sort((left, right) => left.yPosition - right.yPosition || left.xPosition - right.xPosition)
+    .forEach(({ model, xPosition, yPosition, company }) => {
+      if (!labeledSeries.has(chartSeriesKey(model))) return;
+      const text = splitDisplayName(String(model.name ?? "")).model || model.model || "";
+      if (!text) return;
+      const labelWidth = estimateLabelWidth(text);
+      const candidates = [];
+      [[10, 4], [22, -6], [10, 14], [36, 4], [-10 - labelWidth, 4], [22, 24], [10, -16],
+        [36, -14], [-10 - labelWidth, -6], [46, 18], [-22 - labelWidth, 14], [22, 34],
+        [10, 26], [-10 - labelWidth, 24], [46, -8], [-22 - labelWidth, -16], [36, 30],
+        [10, -26], [-10 - labelWidth, -26], [58, 8], [-36 - labelWidth, 4], [36, -24],
+        [58, -18], [-36 - labelWidth, -14], [58, 26], [-46 - labelWidth, 18], [22, -36],
+        [10, 44], [-10 - labelWidth, 34], [58, -30], [-46 - labelWidth, -22], [36, 44],
+        [10, -38], [70, 0], [-58 - labelWidth, -4]]
+        .forEach(([dx, dy]) => candidates.push([dx, dy]));
+      const collides = (box) => placed.some((other) => !(
+        box.x > other.x + other.width || box.x + box.width < other.x
+        || box.y > other.y + other.height || box.y + box.height < other.y
+      ));
+      let target = null;
+      for (const [dx, dy] of candidates) {
+        const left = xPosition + dx;
+        const baseline = yPosition + dy;
+        if (left < 4 || left + labelWidth > width - 4) continue;
+        if (baseline - labelAscent < margin.top + 4 || baseline > height - margin.bottom - 4) continue;
+        const box = { x: left, y: baseline - labelAscent, width: labelWidth, height: labelHeight };
+        if (!collides(box)) {
+          target = { left, baseline, box };
+          break;
+        }
+      }
+      if (!target) {
+        const left = Math.min(Math.max(xPosition + 10, 4), width - 4 - labelWidth);
+        const baseline = Math.min(Math.max(yPosition + 4, margin.top + 4 + labelAscent), height - margin.bottom - 4);
+        target = { left, baseline, box: { x: left, y: baseline - labelAscent, width: labelWidth, height: labelHeight } };
+      }
+      placed.push(target.box);
+      const labelElement = svgElement("text", {
+        x: target.left,
+        y: target.baseline,
+        class: "chart-point-label",
+        "data-company": company,
+        "data-series": chartSeriesKey(model),
+      });
+      labelElement.textContent = text;
+      svg.append(labelElement);
+    });
+
+  const state = { active: null };
+  const applyCompany = (company) => {
+    state.active = company;
+    svg.querySelectorAll("[data-company]").forEach((element) => {
+      const matches = company == null || element.dataset.company === company;
+      element.classList.toggle("is-dimmed", !matches);
+      element.classList.toggle("is-company-active", matches && company != null);
+    });
+    chips.forEach((chip) => {
+      chip.classList.toggle("is-active", chip.dataset.company === (company ?? "__all__"));
+      chip.setAttribute("aria-pressed", String(chip.dataset.company === (company ?? "__all__")));
+    });
+  };
+
+  const filterBar = document.createElement("div");
+  filterBar.className = "company-filter";
+  filterBar.setAttribute("role", "group");
+  filterBar.setAttribute("aria-label", translate("company"));
+  const hint = document.createElement("span");
+  hint.className = "company-filter-hint";
+  hint.textContent = translate("companyFilterHint");
+  const chipRow = document.createElement("div");
+  chipRow.className = "company-chips";
+  const chipEntries = [{ key: "__all__", label: translate("allCompanies"), color: null },
+    ...companies.map((company) => ({ key: company, label: company, color: companyColor(company) }))];
+  let pinnedCompany = null;
+  const chips = chipEntries.map((entry) => {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "company-chip";
+    chip.dataset.company = entry.key;
+    chip.setAttribute("aria-pressed", "false");
+    if (entry.color) {
+      const swatch = document.createElement("span");
+      swatch.className = "company-chip-swatch";
+      swatch.style.background = entry.color;
+      chip.append(swatch);
+    }
+    chip.append(document.createTextNode(entry.label));
+    chip.addEventListener("pointerenter", () => {
+      if (pinnedCompany == null && entry.key !== "__all__") applyCompany(entry.key);
+    });
+    chip.addEventListener("pointerleave", () => {
+      if (pinnedCompany == null) applyCompany(null);
+    });
+    chip.addEventListener("focus", () => {
+      if (pinnedCompany == null && entry.key !== "__all__") applyCompany(entry.key);
+    });
+    chip.addEventListener("blur", () => {
+      if (pinnedCompany == null) applyCompany(null);
+    });
+    chip.addEventListener("click", () => {
+      if (entry.key === "__all__") pinnedCompany = null;
+      else pinnedCompany = pinnedCompany === entry.key ? null : entry.key;
+      applyCompany(pinnedCompany);
+    });
+    chipRow.append(chip);
+    return chip;
+  });
+  filterBar.append(hint, chipRow);
+
   const layout = document.createElement("div");
   layout.className = "chart-layout";
   const plot = document.createElement("div");
   plot.className = "chart-plot";
   plot.append(svg);
-  const legendHost = document.createElement("aside");
-  legendHost.className = "chart-legend";
-  legendHost.setAttribute("role", "list");
-  legendHost.setAttribute("aria-label", translate("model"));
-  renderChartLegend(legendHost, svg, plotted.map(({ model }) => model), colors);
-  layout.append(plot, legendHost);
-  host.append(layout);
+  layout.append(plot);
+  host.append(filterBar, layout);
 }
 
 const RESOURCE_COLUMNS = [

@@ -212,14 +212,82 @@ h2 {
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   padding: 12px 0 0;
+  overflow-x: auto;
 }
 
 .chart-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 900px) minmax(220px, 260px);
-  gap: 16px;
-  align-items: start;
-  justify-content: space-between;
+  display: block;
+  min-width: 0;
+}
+
+.company-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 4px 2px 12px;
+}
+
+.company-filter-hint {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.company-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.company-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--canvas);
+  color: var(--text);
+  font-size: 0.74rem;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.company-chip:hover,
+.company-chip:focus-visible,
+.company-chip.is-active {
+  background: var(--legend-active);
+  border-color: var(--accent);
+}
+
+.company-chip-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(22, 32, 43, 0.12);
+}
+
+.chart-point-label {
+  fill: #16202b;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 550;
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 3.2px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.chart-point,
+.series-line,
+.chart-point-label {
+  transition: opacity 140ms ease;
+}
+
+.is-dimmed {
+  opacity: 0.1;
 }
 
 .chart-plot {
@@ -229,6 +297,7 @@ h2 {
 .score-chart {
   display: block;
   width: 100%;
+  min-width: 980px;
   height: auto;
   overflow: visible;
 }

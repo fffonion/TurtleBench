@@ -73,7 +73,8 @@
       },
       "status": "completed",
       "partial": false,
-      "stop_reason": null
+      "stop_reason": null,
+      "company": "OpenAI"
     },
     {
       "slug": "openai-codex-gpt-6-2-sol-high",
@@ -147,7 +148,8 @@
       },
       "status": "completed",
       "partial": false,
-      "stop_reason": null
+      "stop_reason": null,
+      "company": "OpenAI"
     },
     {
       "slug": "gpt-6-astra-high",
@@ -207,7 +209,8 @@
       "formula_solve_component": 48.7,
       "formula_baseline_component": 38.56,
       "formula_solve_rate_coefficient": 0.500871780911417,
-      "subjective_score_status": "raw_components_unavailable"
+      "subjective_score_status": "raw_components_unavailable",
+      "company": "OpenAI"
     },
     {
       "slug": "gpt-6-1-sol-xhigh",
@@ -266,7 +269,8 @@
       "formula_solve_rate": 0.972222,
       "formula_solve_component": 48.7,
       "formula_baseline_component": 38.56,
-      "formula_solve_rate_coefficient": 0.500871780911417
+      "formula_solve_rate_coefficient": 0.500871780911417,
+      "company": "OpenAI"
     },
     {
       "slug": "gpt-6-astra-xhigh",
@@ -325,7 +329,8 @@
       "formula_solve_rate": 1.0,
       "formula_solve_component": 50.09,
       "formula_baseline_component": 38.56,
-      "formula_solve_rate_coefficient": 0.500871780911417
+      "formula_solve_rate_coefficient": 0.500871780911417,
+      "company": "OpenAI"
     },
     {
       "slug": "gpt-5-6-sol-high",
@@ -385,7 +390,8 @@
       "formula_solve_component": 47.3,
       "formula_baseline_component": 38.56,
       "formula_solve_rate_coefficient": 0.500871780911417,
-      "subjective_score_status": "raw_components_unavailable"
+      "subjective_score_status": "raw_components_unavailable",
+      "company": "OpenAI"
     },
     {
       "slug": "gpt-6-1-sol-high",
@@ -444,7 +450,8 @@
       "formula_solve_rate": 1.0,
       "formula_solve_component": 50.09,
       "formula_baseline_component": 38.56,
-      "formula_solve_rate_coefficient": 0.500871780911417
+      "formula_solve_rate_coefficient": 0.500871780911417,
+      "company": "OpenAI"
     },
     {
       "slug": "gpt-5-6-sol-medium",
@@ -504,7 +511,8 @@
       "formula_solve_component": 47.3,
       "formula_baseline_component": 38.56,
       "formula_solve_rate_coefficient": 0.500871780911417,
-      "subjective_score_status": "raw_components_unavailable"
+      "subjective_score_status": "raw_components_unavailable",
+      "company": "OpenAI"
     },
     {
       "slug": "gpt-6-sol-high",
@@ -563,7 +571,8 @@
       "formula_solve_rate": 0.972222,
       "formula_solve_component": 48.7,
       "formula_baseline_component": 38.56,
-      "formula_solve_rate_coefficient": 0.500871780911417
+      "formula_solve_rate_coefficient": 0.500871780911417,
+      "company": "OpenAI"
     },
     {
       "slug": "gpt-6-astra-light",
@@ -622,7 +631,8 @@
       "formula_solve_rate": 0.916667,
       "formula_solve_component": 45.91,
       "formula_baseline_component": 38.56,
-      "formula_solve_rate_coefficient": 0.500871780911417
+      "formula_solve_rate_coefficient": 0.500871780911417,
+      "company": "OpenAI"
     },
     {
       "slug": "grok-4-6-high",
@@ -682,7 +692,8 @@
       "formula_solve_component": 47.3,
       "formula_baseline_component": 38.56,
       "formula_solve_rate_coefficient": 0.500871780911417,
-      "subjective_score_status": "raw_components_unavailable"
+      "subjective_score_status": "raw_components_unavailable",
+      "company": "xAI"
     },
     {
       "slug": "luna-max",
@@ -742,7 +753,8 @@
       "formula_solve_component": 43.13,
       "formula_baseline_component": 38.56,
       "formula_solve_rate_coefficient": 0.500871780911417,
-      "subjective_score_status": "raw_components_unavailable"
+      "subjective_score_status": "raw_components_unavailable",
+      "company": "OpenAI"
     },
     {
       "slug": "bai-qwen3-8-flash-max",
@@ -801,7 +813,8 @@
       "formula_solve_rate": 0.944444,
       "formula_solve_component": 47.3,
       "formula_baseline_component": 38.56,
-      "formula_solve_rate_coefficient": 0.500871780911417
+      "formula_solve_rate_coefficient": 0.500871780911417,
+      "company": "Alibaba"
     },
     {
       "slug": "grok-4-7-xai-high",
@@ -860,7 +873,8 @@
       "formula_solve_rate": 0.861111,
       "formula_solve_component": 43.13,
       "formula_baseline_component": 38.56,
-      "formula_solve_rate_coefficient": 0.500871780911417
+      "formula_solve_rate_coefficient": 0.500871780911417,
+      "company": "xAI"
     },
     {
       "slug": "gpt-6-luna-codex-max",
@@ -919,7 +933,8 @@
       "formula_solve_rate": 0.888889,
       "formula_solve_component": 44.52,
       "formula_baseline_component": 38.56,
-      "formula_solve_rate_coefficient": 0.500871780911417
+      "formula_solve_rate_coefficient": 0.500871780911417,
+      "company": "OpenAI"
     },
     {
       "slug": "deepseek-provider-v4-flash-max",
@@ -979,7 +994,8 @@
       "formula_solve_component": 30.61,
       "formula_baseline_component": 38.56,
       "formula_solve_rate_coefficient": 0.500871780911417,
-      "subjective_score_status": "raw_components_unavailable"
+      "subjective_score_status": "raw_components_unavailable",
+      "company": "DeepSeek"
     },
     {
       "slug": "deepseek-deepseek-v4-1-flash-max",
@@ -1039,7 +1055,8 @@
       "formula_solve_component": 37.57,
       "formula_baseline_component": 38.56,
       "formula_solve_rate_coefficient": 0.500871780911417,
-      "subjective_score_status": "raw_components_unavailable"
+      "subjective_score_status": "raw_components_unavailable",
+      "company": "DeepSeek"
     },
     {
       "slug": "kong-ai-gateway-zai-org-glm-5-3-high",
@@ -1099,7 +1116,8 @@
       "formula_solve_component": 47.3,
       "formula_baseline_component": 38.56,
       "formula_solve_rate_coefficient": 0.500871780911417,
-      "subjective_score_status": "raw_components_unavailable"
+      "subjective_score_status": "raw_components_unavailable",
+      "company": "Z.AI"
     },
     {
       "slug": "commandcode-deepseek-v4-1-flash-high",
@@ -1158,7 +1176,8 @@
       "formula_solve_rate": 0.861111,
       "formula_solve_component": 43.13,
       "formula_baseline_component": 38.56,
-      "formula_solve_rate_coefficient": 0.500871780911417
+      "formula_solve_rate_coefficient": 0.500871780911417,
+      "company": "DeepSeek"
     },
     {
       "slug": "kong-ai-gateway-deepseek-v4-1-flash-1017-max",
@@ -1232,7 +1251,8 @@
       },
       "status": "completed",
       "partial": false,
-      "stop_reason": null
+      "stop_reason": null,
+      "company": "DeepSeek"
     },
     {
       "slug": "opendesign-deepseek-v4-1-flash-max",
@@ -1303,7 +1323,8 @@
         "rounds_median": 23.5,
         "hints_median": 1.0,
         "samples": 36
-      }
+      },
+      "company": "DeepSeek"
     },
     {
       "slug": "meta-muse-spark-1-3-contributor-max",
@@ -1410,7 +1431,8 @@
       "formula_solve_rate": 0.777778,
       "formula_solve_component": 38.96,
       "formula_baseline_component": 38.56,
-      "formula_solve_rate_coefficient": 0.500871780911417
+      "formula_solve_rate_coefficient": 0.500871780911417,
+      "company": "Meta"
     },
     {
       "slug": "claude-sonnet-5-high",
@@ -1470,7 +1492,8 @@
       "formula_solve_component": 43.13,
       "formula_baseline_component": 38.56,
       "formula_solve_rate_coefficient": 0.500871780911417,
-      "subjective_score_status": "raw_components_unavailable"
+      "subjective_score_status": "raw_components_unavailable",
+      "company": "Anthropic"
     },
     {
       "slug": "luna-high",
@@ -1530,7 +1553,8 @@
       "formula_solve_component": 40.35,
       "formula_baseline_component": 38.56,
       "formula_solve_rate_coefficient": 0.500871780911417,
-      "subjective_score_status": "raw_components_unavailable"
+      "subjective_score_status": "raw_components_unavailable",
+      "company": "OpenAI"
     },
     {
       "slug": "openrouter-stealth-crouton-alpha-max",
@@ -1601,7 +1625,8 @@
         "rounds_median": 29.5,
         "hints_median": 1.0,
         "samples": 36
-      }
+      },
+      "company": "Undisclosed"
     },
     {
       "slug": "workbuddy-hy4free-high",
@@ -1672,7 +1697,8 @@
         "rounds_median": 17.0,
         "hints_median": 0.0,
         "samples": 36
-      }
+      },
+      "company": "Tencent"
     },
     {
       "slug": "workbuddy-hy4flash-free-high",
@@ -1726,7 +1752,8 @@
         "rounds_median": 20.5,
         "hints_median": 1.0,
         "samples": 36
-      }
+      },
+      "company": "Tencent"
     },
     {
       "slug": "deepseek-v4-flash-max",
@@ -1786,7 +1813,8 @@
       "formula_solve_component": 40.35,
       "formula_baseline_component": 38.56,
       "formula_solve_rate_coefficient": 0.500871780911417,
-      "subjective_score_status": "raw_components_unavailable"
+      "subjective_score_status": "raw_components_unavailable",
+      "company": "DeepSeek"
     },
     {
       "slug": "mimo-v2-6-flash-xiaomi-max",
@@ -1845,7 +1873,8 @@
       "formula_solve_rate": 0.861111,
       "formula_solve_component": 43.13,
       "formula_baseline_component": 38.56,
-      "formula_solve_rate_coefficient": 0.500871780911417
+      "formula_solve_rate_coefficient": 0.500871780911417,
+      "company": "Xiaomi"
     },
     {
       "slug": "kong-ai-gateway-deepseek-ai-deepseek-v4-1-flash-max",
@@ -1904,7 +1933,8 @@
       "formula_solve_rate": 0.861111,
       "formula_solve_component": 43.13,
       "formula_baseline_component": 38.56,
-      "formula_solve_rate_coefficient": 0.500871780911417
+      "formula_solve_rate_coefficient": 0.500871780911417,
+      "company": "DeepSeek"
     },
     {
       "slug": "minimax-m3-1-openrouter-max",
@@ -1963,7 +1993,8 @@
       "formula_solve_rate": 0.888889,
       "formula_solve_component": 44.52,
       "formula_baseline_component": 38.56,
-      "formula_solve_rate_coefficient": 0.500871780911417
+      "formula_solve_rate_coefficient": 0.500871780911417,
+      "company": "MiniMax"
     },
     {
       "slug": "mimo-v2-6-pro-xiaomi-max",
@@ -2022,7 +2053,8 @@
       "formula_solve_rate": 0.861111,
       "formula_solve_component": 43.13,
       "formula_baseline_component": 38.56,
-      "formula_solve_rate_coefficient": 0.500871780911417
+      "formula_solve_rate_coefficient": 0.500871780911417,
+      "company": "Xiaomi"
     },
     {
       "slug": "opencode-go-deepseek-v4-1-flash-max",
@@ -2096,7 +2128,8 @@
       },
       "status": "completed",
       "partial": false,
-      "stop_reason": null
+      "stop_reason": null,
+      "company": "DeepSeek"
     },
     {
       "slug": "opencode-go-beam-free",
@@ -2167,7 +2200,8 @@
         "rounds_median": 29.0,
         "hints_median": 2.0,
         "samples": 36
-      }
+      },
+      "company": "Reflection AI"
     },
     {
       "slug": "kong-ai-gateway-zai-org-glm-5-3-flash-high",
@@ -2227,7 +2261,8 @@
       "formula_solve_component": 13.91,
       "formula_baseline_component": 38.56,
       "formula_solve_rate_coefficient": 0.500871780911417,
-      "subjective_score_status": "raw_components_unavailable"
+      "subjective_score_status": "raw_components_unavailable",
+      "company": "Z.AI"
     },
     {
       "slug": "openrouter-baidu-ernie-5-5-flash-preview-free-high",
@@ -2298,7 +2333,8 @@
         "rounds_median": 40.0,
         "hints_median": 2.0,
         "samples": 36
-      }
+      },
+      "company": "Baidu"
     },
     {
       "slug": "claude-haiku-5-5-max",
@@ -2369,7 +2405,8 @@
         "rounds_median": 45.0,
         "hints_median": 2.0,
         "samples": 36
-      }
+      },
+      "company": "Anthropic"
     },
     {
       "slug": "kong-ai-gateway-zai-org-glm-5-3-flash-max",
@@ -2428,7 +2465,8 @@
       "formula_solve_rate": 0.555556,
       "formula_solve_component": 27.83,
       "formula_baseline_component": 38.56,
-      "formula_solve_rate_coefficient": 0.500871780911417
+      "formula_solve_rate_coefficient": 0.500871780911417,
+      "company": "Z.AI"
     },
     {
       "slug": "sensenova-6-8-flash-max",
@@ -2482,7 +2520,8 @@
         "rounds_median": 23.5,
         "hints_median": 1.0,
         "samples": 36
-      }
+      },
+      "company": "SenseNova"
     },
     {
       "slug": "openrouter-free-01-nemotron-3-ultra",
@@ -2553,7 +2592,8 @@
         "rounds_median": 27.5,
         "hints_median": 1.0,
         "samples": 36
-      }
+      },
+      "company": "NVIDIA"
     },
     {
       "slug": "stepfun-step-5-preview-high",
@@ -2612,7 +2652,8 @@
       "formula_solve_rate": 0.583333,
       "formula_solve_component": 29.22,
       "formula_baseline_component": 38.56,
-      "formula_solve_rate_coefficient": 0.500871780911417
+      "formula_solve_rate_coefficient": 0.500871780911417,
+      "company": "StepFun"
     },
     {
       "slug": "minimax-cn-minimax-m3-1-flash-max",
@@ -2686,7 +2727,8 @@
       },
       "status": "completed",
       "partial": false,
-      "stop_reason": null
+      "stop_reason": null,
+      "company": "MiniMax"
     },
     {
       "slug": "openrouter-free-08-inkling",
@@ -2757,7 +2799,8 @@
         "rounds_median": 13.0,
         "hints_median": 0.0,
         "samples": 36
-      }
+      },
+      "company": "Thinking Machines"
     },
     {
       "slug": "vyceai-agnes-3-0-flash-high",
@@ -2828,7 +2871,8 @@
         "rounds_median": 25.0,
         "hints_median": 2.0,
         "samples": 36
-      }
+      },
+      "company": "Agnes AI"
     },
     {
       "slug": "minimax-m3-max",
@@ -2887,7 +2931,8 @@
       "formula_solve_rate": 0.527778,
       "formula_solve_component": 26.43,
       "formula_baseline_component": 38.56,
-      "formula_solve_rate_coefficient": 0.500871780911417
+      "formula_solve_rate_coefficient": 0.500871780911417,
+      "company": "MiniMax"
     },
     {
       "slug": "sensenova-6-8-flash-lite",
@@ -2959,7 +3004,8 @@
         "hints_median": 0.5,
         "samples": 36
       },
-      "price_variants": null
+      "price_variants": null,
+      "company": "SenseNova"
     },
     {
       "slug": "openrouter-minimax-m3-1-flash-free",
@@ -3030,7 +3076,8 @@
         "rounds_median": 46.0,
         "hints_median": 2.0,
         "samples": 36
-      }
+      },
+      "company": "MiniMax"
     },
     {
       "fake": true,
@@ -3102,7 +3149,8 @@
         "rounds_median": 32.0,
         "hints_median": 2.0,
         "samples": 36
-      }
+      },
+      "company": "DeepSeek"
     },
     {
       "slug": "openrouter-free-04-dots3-note-preview",
@@ -3173,7 +3221,8 @@
         "rounds_median": 27.0,
         "hints_median": 0,
         "samples": 9
-      }
+      },
+      "company": "Dots Studio"
     },
     {
       "slug": "opencode-go-iceman-contributor-free",
@@ -3244,7 +3293,8 @@
         "rounds_median": 10.0,
         "hints_median": 0.0,
         "samples": 36
-      }
+      },
+      "company": "Undisclosed"
     },
     {
       "slug": "meituan-longcat-2-5-preview-free-medium",
@@ -3303,7 +3353,8 @@
       },
       "formula_solve_component": 1.39,
       "formula_baseline_component": 38.56,
-      "formula_solve_rate_coefficient": 0.500871780911417
+      "formula_solve_rate_coefficient": 0.500871780911417,
+      "company": "Meituan"
     },
     {
       "slug": "openrouter-free-10-inkling-small",
@@ -3374,7 +3425,8 @@
         "rounds_median": 0.0,
         "hints_median": 0.0,
         "samples": 36
-      }
+      },
+      "company": "Thinking Machines"
     },
     {
       "slug": "openrouter-free-09-north-mini-code",
@@ -3443,7 +3495,8 @@
         "rounds_median": 6.5,
         "hints_median": 0.0,
         "samples": 36
-      }
+      },
+      "company": "Cohere"
     }
   ],
   "title": "fixed-v1 · unified score",
