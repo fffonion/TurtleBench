@@ -2538,21 +2538,24 @@
         "cache_write": 0
       },
       "price_usd": {
-        "input": 0.0,
-        "output": 0.0,
+        "input": 1.993111026,
+        "output": 0.7004394005,
         "cache_read": 0.0,
         "cache_write": 0.0,
-        "total": 0.0
+        "total": 2.6935504265
       },
       "pricing": {
-        "billing": "free",
-        "note": "SenseNova Token Plan: free during public beta, paid tiers announced but not published.",
-        "source": "https://www.sensenova.ai/token-plan",
-        "fetched_at": "2026-12-01T07:32:40.998782+00:00",
+        "source": "https://ai.dijinlong.com/model-docs/sensenova-6.8-flash (official list price ¥2.00 in / ¥8.00 out per 1M CNY, converted at 6.695 CNY/USD); https://www.sensenova.cn/token-plan",
+        "source_model_id": "sensenova/sensenova-6.8-flash",
+        "source_provider_id": "sensenova",
+        "fetched_at": "2026-12-01T23:04:55.985607+00:00",
+        "billing": "paid",
+        "note": "SenseNova 6.8 Flash carries an official list price of ¥2 / ¥8 per 1M tokens; during the public beta the Token Plan serves it from a free quota, which is not the same as a zero price. SenseNova publishes no separate cache-read rate, so cached reads are billed at 0.",
+        "fx_cny_per_usd": 6.695,
         "usd_per_million_tokens": {
-          "input": 0,
-          "output": 0,
-          "cache_read": 0,
+          "input": 0.29873,
+          "output": 1.19492,
+          "cache_read": 0.0,
           "cache_write": null
         }
       },
