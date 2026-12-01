@@ -1,5 +1,5 @@
 const LANGUAGE_STORAGE_KEY = "turtlebench-language";
-const DATA_CACHE_BUSTER = "chart7-20261201T233320Z";
+const DATA_CACHE_BUSTER = "chart8-20261201T233805Z";
 
 const MESSAGES = {
   zh: {
@@ -777,7 +777,7 @@ function renderChart(models, axis, scoreMode = "subjective") {
   }
 
   const measuredWidth = Math.round(host.clientWidth || 0);
-  const width = Math.max(920, measuredWidth > 0 ? measuredWidth - 2 : 1180);
+  const width = Math.max(760, measuredWidth > 0 ? measuredWidth - 2 : 1180);
   const height = Math.round(Math.min(560, Math.max(420, width * 0.36)));
   const margin = { top: 26, right: 104, bottom: 58, left: 66 };
   const plotWidth = width - margin.left - margin.right;
@@ -948,12 +948,11 @@ function renderChart(models, axis, scoreMode = "subjective") {
   });
   const labeledSeries = new Set([...familyBest.values()].map((node) => chartSeriesKey(node.model)));
 
-  const showLabels = (measuredWidth || width) >= 700;
   const placed = [];
   const labelHeight = 16;
   const labelAscent = 11;
   const leaderLines = [];
-  if (showLabels) [...pointNodes]
+  [...pointNodes]
     .sort((left, right) => left.yPosition - right.yPosition || left.xPosition - right.xPosition)
     .forEach(({ model, xPosition, yPosition, company, freeModel }) => {
       if (!labeledSeries.has(chartSeriesKey(model))) return;
