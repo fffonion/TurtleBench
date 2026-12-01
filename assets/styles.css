@@ -286,9 +286,6 @@ h2 {
   transition: opacity 140ms ease;
 }
 
-.is-dimmed {
-  opacity: 0.1;
-}
 
 .chart-plot {
   min-width: 0;
@@ -297,7 +294,6 @@ h2 {
 .score-chart {
   display: block;
   width: 100%;
-  min-width: 980px;
   height: auto;
   overflow: visible;
 }
@@ -734,4 +730,15 @@ footer a {
   button {
     transition: background-color 120ms ease, color 120ms ease;
   }
+}
+
+.chart-point.is-dimmed,
+.series-line.is-dimmed,
+.chart-point-label.is-dimmed {
+  opacity: 0.08;
+}
+
+.chart-point.is-company-active,
+.series-line.is-company-active {
+  opacity: 1;
 }

@@ -1,5 +1,5 @@
 const LANGUAGE_STORAGE_KEY = "turtlebench-language";
-const DATA_CACHE_BUSTER = "chart-20261201T071905Z";
+const DATA_CACHE_BUSTER = "chart2-20261201T072639Z";
 
 const MESSAGES = {
   zh: {
@@ -70,7 +70,7 @@ const MESSAGES = {
     effortXhigh: "xhigh",
     company: "公司",
     allCompanies: "全部",
-    companyFilterHint: "悬停高亮，点击筛选该公司的模型",
+    companyFilterHint: "悬停快速筛选，点击可多选公司",
   },
   en: {
     documentTitle: "TurtleBench · Turtle Soup Model Benchmark",
@@ -140,7 +140,7 @@ const MESSAGES = {
     effortXhigh: "xhigh",
     company: "Company",
     allCompanies: "All",
-    companyFilterHint: "Hover to highlight, click to filter a company",
+    companyFilterHint: "Hover to filter, click to multi-select companies",
   },
 };
 
@@ -774,9 +774,10 @@ function renderChart(models, axis, scoreMode = "subjective") {
     return;
   }
 
-  const width = 1180;
-  const height = 620;
-  const margin = { top: 26, right: 208, bottom: 62, left: 76 };
+  const measuredWidth = Math.round(host.clientWidth || 0);
+  const width = Math.max(920, measuredWidth > 0 ? measuredWidth - 2 : 1180);
+  const height = Math.round(Math.min(560, Math.max(420, width * 0.36)));
+  const margin = { top: 26, right: 104, bottom: 58, left: 66 };
   const plotWidth = width - margin.left - margin.right;
   const plotHeight = height - margin.top - margin.bottom;
 
@@ -785,8 +786,8 @@ function renderChart(models, axis, scoreMode = "subjective") {
   const positive = xValues.filter((value) => Number.isFinite(value) && value > 0);
   const rawMin = positive.length ? Math.min(...positive) : 1;
   const rawMax = Math.max(...xValues.filter(Number.isFinite), rawMin);
-  const xMin = useLog ? Math.max(rawMin * 0.55, 0.001) : 0;
-  const xMax = useLog ? Math.max(rawMax * 1.7, xMin * 10) : rawMax * 1.12 || 1;
+  const xMin = useLog ? Math.max(rawMin * 0.8, 0.001) : 0;
+  const xMax = useLog ? Math.max(rawMax * 1.35, xMin * 6) : (rawMax * 1.06) || 1;
   const logMin = Math.log10(xMin);
   const logSpan = Math.max(Math.log10(xMax) - logMin, 0.0001);
   const x = (value) => {
@@ -980,17 +981,20 @@ function renderChart(models, axis, scoreMode = "subjective") {
       svg.append(labelElement);
     });
 
-  const state = { active: null };
-  const applyCompany = (company) => {
-    state.active = company;
+  const selectedCompanies = new Set();
+  let hoveredCompany = null;
+  const refreshCompanyState = () => {
+    const focusSet = hoveredCompany ? new Set([hoveredCompany]) : selectedCompanies;
     svg.querySelectorAll("[data-company]").forEach((element) => {
-      const matches = company == null || element.dataset.company === company;
+      const matches = focusSet.size === 0 || focusSet.has(element.dataset.company);
       element.classList.toggle("is-dimmed", !matches);
-      element.classList.toggle("is-company-active", matches && company != null);
+      element.classList.toggle("is-company-active", focusSet.size > 0 && matches);
     });
     chips.forEach((chip) => {
-      chip.classList.toggle("is-active", chip.dataset.company === (company ?? "__all__"));
-      chip.setAttribute("aria-pressed", String(chip.dataset.company === (company ?? "__all__")));
+      const key = chip.dataset.company;
+      const active = key === "__all__" ? selectedCompanies.size === 0 : selectedCompanies.has(key);
+      chip.classList.toggle("is-active", active);
+      chip.setAttribute("aria-pressed", String(active));
     });
   };
 
@@ -1005,7 +1009,6 @@ function renderChart(models, axis, scoreMode = "subjective") {
   chipRow.className = "company-chips";
   const chipEntries = [{ key: "__all__", label: translate("allCompanies"), color: null },
     ...companies.map((company) => ({ key: company, label: company, color: companyColor(company) }))];
-  let pinnedCompany = null;
   const chips = chipEntries.map((entry) => {
     const chip = document.createElement("button");
     chip.type = "button";
@@ -1019,22 +1022,26 @@ function renderChart(models, axis, scoreMode = "subjective") {
       chip.append(swatch);
     }
     chip.append(document.createTextNode(entry.label));
-    chip.addEventListener("pointerenter", () => {
-      if (pinnedCompany == null && entry.key !== "__all__") applyCompany(entry.key);
-    });
-    chip.addEventListener("pointerleave", () => {
-      if (pinnedCompany == null) applyCompany(null);
-    });
-    chip.addEventListener("focus", () => {
-      if (pinnedCompany == null && entry.key !== "__all__") applyCompany(entry.key);
-    });
-    chip.addEventListener("blur", () => {
-      if (pinnedCompany == null) applyCompany(null);
-    });
+    const preview = () => {
+      if (entry.key === "__all__") return;
+      hoveredCompany = entry.key;
+      refreshCompanyState();
+    };
+    const clearPreview = () => {
+      if (hoveredCompany !== entry.key) return;
+      hoveredCompany = null;
+      refreshCompanyState();
+    };
+    chip.addEventListener("pointerenter", preview);
+    chip.addEventListener("pointerleave", clearPreview);
+    chip.addEventListener("focus", preview);
+    chip.addEventListener("blur", clearPreview);
     chip.addEventListener("click", () => {
-      if (entry.key === "__all__") pinnedCompany = null;
-      else pinnedCompany = pinnedCompany === entry.key ? null : entry.key;
-      applyCompany(pinnedCompany);
+      hoveredCompany = null;
+      if (entry.key === "__all__") selectedCompanies.clear();
+      else if (selectedCompanies.has(entry.key)) selectedCompanies.delete(entry.key);
+      else selectedCompanies.add(entry.key);
+      refreshCompanyState();
     });
     chipRow.append(chip);
     return chip;
@@ -1048,6 +1055,7 @@ function renderChart(models, axis, scoreMode = "subjective") {
   plot.append(svg);
   layout.append(plot);
   host.append(filterBar, layout);
+  refreshCompanyState();
 }
 
 const RESOURCE_COLUMNS = [
@@ -1224,15 +1232,23 @@ async function startDashboard() {
       status.hidden = true;
     };
 
+    const drawChart = () => renderChart(expandPriceVariantsForPerformance(data.models), axis, scoreMode);
     bindSegmentedControl("[data-view]", (value) => {
       const chartView = value === "chart";
       document.querySelector("#chart-view").hidden = !chartView;
       document.querySelector("#table-view").hidden = chartView;
       document.querySelector("#axis-control").hidden = !chartView;
+      if (chartView) drawChart();
+    });
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      if (document.querySelector("#chart-view")?.hidden) return;
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(drawChart, 160);
     });
     bindSegmentedControl("[data-axis]", (value) => {
       axis = value;
-      renderChart(expandPriceVariantsForPerformance(data.models), axis, scoreMode);
+      drawChart();
     });
     scoreSelect.addEventListener("change", () => {
       scoreMode = scoreSelect.value === "subjective" ? "subjective" : "formula";
