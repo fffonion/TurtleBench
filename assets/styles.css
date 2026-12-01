@@ -732,6 +732,22 @@ footer a {
   }
 }
 
+.chart-label-leader {
+  fill: none;
+  stroke-width: 1;
+  stroke-opacity: 0.5;
+  stroke-dasharray: 2 2;
+  pointer-events: none;
+}
+
+.chart-label-leader.is-free {
+  stroke-opacity: 0.3;
+}
+
+.chart-label-leader.is-dimmed {
+  stroke-opacity: 0.08;
+}
+
 .chart-point.is-free {
   opacity: 0.42;
 }

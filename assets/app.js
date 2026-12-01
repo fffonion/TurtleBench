@@ -1,5 +1,5 @@
 const LANGUAGE_STORAGE_KEY = "turtlebench-language";
-const DATA_CACHE_BUSTER = "chart6-20261201T230500Z";
+const DATA_CACHE_BUSTER = "chart7-20261201T233320Z";
 
 const MESSAGES = {
   zh: {
@@ -948,50 +948,55 @@ function renderChart(models, axis, scoreMode = "subjective") {
   });
   const labeledSeries = new Set([...familyBest.values()].map((node) => chartSeriesKey(node.model)));
 
+  const showLabels = (measuredWidth || width) >= 700;
   const placed = [];
   const labelHeight = 16;
   const labelAscent = 11;
-  [...pointNodes]
+  const leaderLines = [];
+  if (showLabels) [...pointNodes]
     .sort((left, right) => left.yPosition - right.yPosition || left.xPosition - right.xPosition)
     .forEach(({ model, xPosition, yPosition, company, freeModel }) => {
       if (!labeledSeries.has(chartSeriesKey(model))) return;
       const text = splitDisplayName(String(model.name ?? "")).model || model.model || "";
       if (!text) return;
       const labelWidth = estimateLabelWidth(text);
-      const candidates = [];
-      [[10, 4], [22, -6], [10, 14], [36, 4], [-10 - labelWidth, 4], [22, 24], [10, -16],
-        [36, -14], [-10 - labelWidth, -6], [46, 18], [-22 - labelWidth, 14], [22, 34],
-        [10, 26], [-10 - labelWidth, 24], [46, -8], [-22 - labelWidth, -16], [36, 30],
-        [10, -26], [-10 - labelWidth, -26], [58, 8], [-36 - labelWidth, 4], [36, -24],
-        [58, -18], [-36 - labelWidth, -14], [58, 26], [-46 - labelWidth, 18], [22, -36],
-        [10, 44], [-10 - labelWidth, 34], [58, -30], [-46 - labelWidth, -22], [36, 44],
-        [10, -38], [70, 0], [-58 - labelWidth, -4]]
-        .forEach(([dx, dy]) => candidates.push([dx, dy]));
+      const onRight = xPosition + 10 + labelWidth <= width - 6;
+      const dx = onRight ? 10 : -10 - labelWidth;
       const collides = (box) => placed.some((other) => !(
         box.x > other.x + other.width || box.x + box.width < other.x
         || box.y > other.y + other.height || box.y + box.height < other.y
       ));
-      let target = null;
-      for (const [dx, dy] of candidates) {
-        const left = xPosition + dx;
-        const baseline = yPosition + dy;
-        if (left < 4 || left + labelWidth > width - 4) continue;
-        if (baseline - labelAscent < margin.top + 4 || baseline > height - margin.bottom - 4) continue;
-        const box = { x: left, y: baseline - labelAscent, width: labelWidth, height: labelHeight };
-        if (!collides(box)) {
-          target = { left, baseline, box };
+      let baseline = null;
+      let box = null;
+      for (const dy of [4, -11, 18, -25]) {
+        const candidate = yPosition + dy;
+        if (candidate - labelAscent < margin.top + 4 || candidate > height - margin.bottom - 4) continue;
+        const candidateBox = { x: xPosition + dx, y: candidate - labelAscent, width: labelWidth, height: labelHeight };
+        if (!collides(candidateBox)) {
+          baseline = candidate;
+          box = candidateBox;
           break;
         }
       }
-      if (!target) {
-        const left = Math.min(Math.max(xPosition + 10, 4), width - 4 - labelWidth);
-        const baseline = Math.min(Math.max(yPosition + 4, margin.top + 4 + labelAscent), height - margin.bottom - 4);
-        target = { left, baseline, box: { x: left, y: baseline - labelAscent, width: labelWidth, height: labelHeight } };
+      if (baseline == null) {
+        baseline = Math.min(Math.max(yPosition + 4, margin.top + 4 + labelAscent), height - margin.bottom - 4);
+        box = { x: xPosition + dx, y: baseline - labelAscent, width: labelWidth, height: labelHeight };
       }
-      placed.push(target.box);
+      placed.push(box);
+      if (Math.abs(baseline - (yPosition + 4)) > 12) {
+        leaderLines.push(svgElement("line", {
+          x1: xPosition + (onRight ? 7.5 : -7.5),
+          y1: yPosition,
+          x2: xPosition + (onRight ? dx - 2 : dx + labelWidth + 2),
+          y2: baseline - 4,
+          class: freeModel ? "chart-label-leader is-free" : "chart-label-leader",
+          "data-company": company,
+          stroke: companyColor(company),
+        }));
+      }
       const labelElement = svgElement("text", {
-        x: target.left,
-        y: target.baseline,
+        x: xPosition + dx,
+        y: baseline,
         class: freeModel ? "chart-point-label is-free" : "chart-point-label",
         "data-company": company,
         "data-series": chartSeriesKey(model),
@@ -999,6 +1004,11 @@ function renderChart(models, axis, scoreMode = "subjective") {
       labelElement.textContent = text;
       svg.append(labelElement);
     });
+  const firstPointNode = svg.querySelector(".chart-point");
+  leaderLines.forEach((node) => {
+    if (firstPointNode) svg.insertBefore(node, firstPointNode);
+    else svg.append(node);
+  });
 
   const selectedCompanies = new Set();
   let hoveredCompany = null;
