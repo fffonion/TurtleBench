@@ -1558,10 +1558,10 @@
     },
     {
       "slug": "openrouter-stealth-crouton-alpha-max",
-      "name": "OpenRouter / Crouton Alpha",
+      "name": "OpenRouter / Meta Ember Preview",
       "provider": "openrouter",
       "model": "stealth/crouton-alpha",
-      "family": "crouton-alpha",
+      "family": "meta-ember-preview",
       "reasoning_effort": "max",
       "overall_score": 78.3,
       "subjective_score": 78.3,
@@ -1602,25 +1602,26 @@
         "cache_write": 0
       },
       "price_usd": {
-        "input": 0.0,
-        "output": 0.0,
+        "input": 6.3203188,
+        "output": 0.1139455,
         "cache_read": 0.0,
         "cache_write": 0.0,
-        "total": 0.0
+        "total": 6.4342643
       },
       "pricing": {
-        "source": "https://models.dev (opencode-go:crouton-alpha-free)",
-        "source_model_id": "openrouter/stealth/crouton-alpha",
-        "source_provider_id": "openrouter",
-        "fetched_at": "2026-12-01T07:32:40.998782+00:00",
+        "source": "https://dev.meta.ai/docs/pricing-rate-limits (Meta Model API list price, cross-checked with models.dev meta/muse-ember)",
+        "source_model_id": "meta/muse-ember",
+        "source_provider_id": "meta",
+        "fetched_at": "2026-12-01T22:55:06.099486+00:00",
+        "billing": "paid",
+        "note": "Crouton Alpha was the OpenRouter stealth codename for an early version of Meta Muse Ember, revealed by Meta on 2026-11-10. Billed at the Muse Ember list price of $0.10 in / $0.50 out / $0.004 cached per 1M.",
+        "recovered_name": "Crouton Alpha",
         "usd_per_million_tokens": {
-          "input": 0,
-          "output": 0,
-          "cache_read": 0,
+          "input": 0.1,
+          "output": 0.5,
+          "cache_read": 0.004,
           "cache_write": null
-        },
-        "billing": "free",
-        "note": "Stealth preview published as a free tier; no paid list price exists."
+        }
       },
       "behavior": {
         "solve_rate": 0.806,
@@ -1628,7 +1629,7 @@
         "hints_median": 1.0,
         "samples": 36
       },
-      "company": "Undisclosed"
+      "company": "Meta"
     },
     {
       "slug": "workbuddy-hy4free-high",

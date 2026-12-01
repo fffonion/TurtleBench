@@ -1,5 +1,5 @@
 const LANGUAGE_STORAGE_KEY = "turtlebench-language";
-const DATA_CACHE_BUSTER = "chart4-20261201T080207Z";
+const DATA_CACHE_BUSTER = "chart5-20261201T225512Z";
 
 const MESSAGES = {
   zh: {
