@@ -1,5 +1,5 @@
 const LANGUAGE_STORAGE_KEY = "turtlebench-language";
-const DATA_CACHE_BUSTER = "chart2-20261201T072639Z";
+const DATA_CACHE_BUSTER = "chart3-20261201T073319Z";
 
 const MESSAGES = {
   zh: {
@@ -69,6 +69,7 @@ const MESSAGES = {
     effortMax: "max",
     effortXhigh: "xhigh",
     company: "公司",
+    free: "免费",
     allCompanies: "全部",
     companyFilterHint: "悬停快速筛选，点击可多选公司",
   },
@@ -139,6 +140,7 @@ const MESSAGES = {
     effortMax: "max",
     effortXhigh: "xhigh",
     company: "Company",
+    free: "Free",
     allCompanies: "All",
     companyFilterHint: "Hover to filter, click to multi-select companies",
   },
@@ -615,7 +617,7 @@ function chartMetric(model, axis) {
 
 export function isPlottable(model, axis, scoreMode = "subjective") {
   return isDisplayableModel(model, scoreMode)
-    && model.price_usd?.total !== 0
+    && model.price_usd?.total != null
     && Number.isFinite(chartMetric(model, axis));
 }
 
@@ -633,7 +635,9 @@ export function formatChartDetails(row, axis, providers = [row], scoreMode = "su
       return {
         provider: providerDisplayName(providerRow.provider || providerParts.provider),
         score: formatScore(scoreForRow(providerRow, scoreMode)),
-        metric: chartLabel(chartMetric(providerRow, axis), axis),
+        metric: axis === "price" && Number(chartMetric(providerRow, axis)) === 0
+      ? translate("free")
+      : chartLabel(chartMetric(providerRow, axis), axis),
         games: formatNumber(providerRow.games),
       };
     }),
@@ -783,18 +787,23 @@ function renderChart(models, axis, scoreMode = "subjective") {
 
   const useLog = axis === "price";
   const xValues = plotted.map(({ model }) => chartMetric(model, axis));
+  const hasFree = useLog && xValues.some((value) => Number(value) === 0);
+  const freeSlot = margin.left + 6;
   const positive = xValues.filter((value) => Number.isFinite(value) && value > 0);
   const rawMin = positive.length ? Math.min(...positive) : 1;
   const rawMax = Math.max(...xValues.filter(Number.isFinite), rawMin);
-  const xMin = useLog ? Math.max(rawMin * 0.8, 0.001) : 0;
+  const axisLeft = hasFree ? freeSlot + 34 : margin.left;
+  const axisWidth = plotWidth - (axisLeft - margin.left);
+  const xMin = useLog ? Math.max(rawMin * 0.85, 0.001) : 0;
   const xMax = useLog ? Math.max(rawMax * 1.35, xMin * 6) : (rawMax * 1.06) || 1;
   const logMin = Math.log10(xMin);
   const logSpan = Math.max(Math.log10(xMax) - logMin, 0.0001);
   const x = (value) => {
     const numeric = Number(value);
     if (!useLog) return margin.left + (numeric / xMax) * plotWidth;
+    if (hasFree && (!Number.isFinite(numeric) || numeric <= 0)) return freeSlot;
     const clamped = Math.max(Number.isFinite(numeric) ? numeric : xMin, xMin);
-    return margin.left + ((Math.log10(clamped) - logMin) / logSpan) * plotWidth;
+    return axisLeft + ((Math.log10(clamped) - logMin) / logSpan) * axisWidth;
   };
 
   const scores = plotted.map(({ model }) => scoreForRow(model, scoreMode));
@@ -838,6 +847,17 @@ function renderChart(models, axis, scoreMode = "subjective") {
     label.textContent = useLog ? logTickLabel(value) : chartLabel(value, axis);
     svg.append(label);
   });
+  if (hasFree) {
+    svg.append(svgElement("line", {
+      x1: freeSlot, y1: margin.top, x2: freeSlot, y2: height - margin.bottom,
+      class: "grid-line vertical free-column",
+    }));
+    const freeLabel = svgElement("text", {
+      x: freeSlot, y: height - margin.bottom + 26, class: "axis-tick", "text-anchor": "middle",
+    });
+    freeLabel.textContent = translate("free");
+    svg.append(freeLabel);
+  }
 
   const yTitle = svgElement("text", { x: margin.left, y: 16, class: "axis-title" });
   yTitle.textContent = scoreLabel(scoreMode);

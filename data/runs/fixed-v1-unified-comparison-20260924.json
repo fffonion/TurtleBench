@@ -1609,16 +1609,18 @@
         "total": 0.0
       },
       "pricing": {
-        "source": "https://models.dev/api.json",
+        "source": "https://models.dev (opencode-go:crouton-alpha-free)",
         "source_model_id": "openrouter/stealth/crouton-alpha",
         "source_provider_id": "openrouter",
-        "fetched_at": "2026-11-07T16:07:31.564550+00:00",
+        "fetched_at": "2026-12-01T07:32:40.998782+00:00",
         "usd_per_million_tokens": {
-          "input": 0.0,
-          "output": 0.0,
-          "cache_read": null,
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
           "cache_write": null
-        }
+        },
+        "billing": "free",
+        "note": "Stealth preview published as a free tier; no paid list price exists."
       },
       "behavior": {
         "solve_rate": 0.806,
@@ -1745,8 +1747,27 @@
         "cache_read": 22176704,
         "cache_write": 0
       },
-      "price_usd": null,
-      "pricing": null,
+      "price_usd": {
+        "input": 3.5357084,
+        "output": 0.454473383,
+        "cache_read": 0.066530112,
+        "cache_write": 0.0,
+        "total": 4.056711895
+      },
+      "pricing": {
+        "source": "https://models.dev (llmgateway/kilo/vivgrid tencent/hy4-flash list price)",
+        "source_model_id": "tencent/hy4-flash",
+        "source_provider_id": "llmgateway",
+        "fetched_at": "2026-12-01T07:32:40.998782+00:00",
+        "billing": "paid",
+        "note": "Hy4 Flash billed at the Tencent Cloud list price; the model was exercised through a free WorkBuddy quota, its name is not a price.",
+        "usd_per_million_tokens": {
+          "input": 0.07,
+          "output": 0.281,
+          "cache_read": 0.003,
+          "cache_write": null
+        }
+      },
       "behavior": {
         "solve_rate": 0.889,
         "rounds_median": 20.5,
@@ -2310,22 +2331,24 @@
         "cache_write": 0
       },
       "price_usd": {
-        "input": 0.0,
-        "output": 0.0,
-        "cache_read": 0.0,
+        "input": 2.25094296,
+        "output": 4.84454052,
+        "cache_read": 5.715612672,
         "cache_write": 0.0,
-        "total": 0.0
+        "total": 12.811096152
       },
       "pricing": {
-        "source": "https://models.dev/api.json",
-        "source_model_id": "openrouter/baidu/ernie-5.5-flash-preview:free",
-        "source_provider_id": "openrouter",
-        "fetched_at": "2026-11-13T08:14:24.452072+00:00",
+        "source": "https://cloud.baidu.com Qianfan list price (cross-checked with artificialanalysis.ai and llm-stats.com)",
+        "source_model_id": "baidu/ernie-5.5-flash-preview",
+        "source_provider_id": "baidu",
+        "fetched_at": "2026-12-01T07:32:40.998782+00:00",
+        "billing": "paid",
+        "note": "ERNIE 5.5 Flash Preview billed at Baidu Qianfan list price $0.28/$1.13 per 1M; cached input at ~10% of input.",
         "usd_per_million_tokens": {
-          "input": 0,
-          "output": 0,
-          "cache_read": 0,
-          "cache_write": 0
+          "input": 0.28,
+          "output": 1.13,
+          "cache_read": 0.028,
+          "cache_write": null
         }
       },
       "behavior": {
@@ -2513,8 +2536,25 @@
         "cache_read": 21823488,
         "cache_write": 0
       },
-      "price_usd": null,
-      "pricing": null,
+      "price_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "cache_read": 0.0,
+        "cache_write": 0.0,
+        "total": 0.0
+      },
+      "pricing": {
+        "billing": "free",
+        "note": "SenseNova Token Plan: free during public beta, paid tiers announced but not published.",
+        "source": "https://www.sensenova.ai/token-plan",
+        "fetched_at": "2026-12-01T07:32:40.998782+00:00",
+        "usd_per_million_tokens": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": null
+        }
+      },
       "behavior": {
         "solve_rate": 0.611,
         "rounds_median": 23.5,
@@ -2987,16 +3027,18 @@
         "total": 0.0
       },
       "pricing": {
-        "source": "https://models.dev/api.json",
+        "source": "https://www.sensenova.ai/token-plan",
         "source_model_id": "sensenova/sensenova-6.8-flash-lite",
         "source_provider_id": "sensenova",
-        "fetched_at": "2026-11-07T16:07:31.564550+00:00",
+        "fetched_at": "2026-12-01T07:32:40.998782+00:00",
         "usd_per_million_tokens": {
-          "input": 0.0,
-          "output": 0.0,
-          "cache_read": 0.0,
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
           "cache_write": null
-        }
+        },
+        "billing": "free",
+        "note": "SenseNova Token Plan: free during public beta, paid tiers announced but not published."
       },
       "behavior": {
         "solve_rate": 0.306,
@@ -3205,16 +3247,18 @@
         "total": 0.0
       },
       "pricing": {
-        "source": "https://models.dev/api.json",
+        "source": "https://openrouter.ai/dots-studio/dots-3-note-preview:free",
         "source_model_id": "openrouter/dots-studio/dots-3-note-preview:free",
         "source_provider_id": "openrouter",
-        "fetched_at": "2026-11-07T16:07:31.564550+00:00",
+        "fetched_at": "2026-12-01T07:32:40.998782+00:00",
         "usd_per_million_tokens": {
-          "input": 0.0,
-          "output": 0.0,
-          "cache_read": 0.0,
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
           "cache_write": null
-        }
+        },
+        "billing": "free",
+        "note": "Dots Studio publishes this preview as free to use."
       },
       "behavior": {
         "solve_rate": 0.667,
@@ -3277,16 +3321,18 @@
         "total": 0.0
       },
       "pricing": {
-        "source": "https://models.dev/api.json",
+        "source": "https://models.dev (opencode-go:iceman-contributor-free)",
         "source_model_id": "opencode-go/iceman-contributor-free",
         "source_provider_id": "opencode-go",
-        "fetched_at": "2026-11-07T16:07:31.564550+00:00",
+        "fetched_at": "2026-12-01T07:32:40.998782+00:00",
         "usd_per_million_tokens": {
-          "input": 0.0,
-          "output": 0.0,
-          "cache_read": 0.0,
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
           "cache_write": null
-        }
+        },
+        "billing": "free",
+        "note": "Contributor free tier; no paid list price exists."
       },
       "behavior": {
         "solve_rate": 0.222,
@@ -3479,16 +3525,18 @@
         "total": 0.0
       },
       "pricing": {
-        "source": "https://models.dev/api.json",
+        "source": "https://artificialanalysis.ai/models/north-mini-code",
         "source_model_id": "cohere/north-mini-code-1-0",
         "source_provider_id": "cohere",
-        "fetched_at": "2026-11-07T16:07:31.564550+00:00",
+        "fetched_at": "2026-12-01T07:32:40.998782+00:00",
         "usd_per_million_tokens": {
-          "input": 0.0,
-          "output": 0.0,
-          "cache_read": null,
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
           "cache_write": null
-        }
+        },
+        "billing": "free",
+        "note": "Cohere bills North Mini Code at $0.00 in and out per 1M; the free OpenRouter variant matches the official price."
       },
       "behavior": {
         "solve_rate": 0.0,
