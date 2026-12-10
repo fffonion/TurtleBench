@@ -3549,6 +3549,85 @@
         "samples": 36
       },
       "company": "Cohere"
+    },
+    {
+      "slug": "openrouter-meta-muse-ember-1-1-free-max",
+      "name": "OpenRouter / Muse Ember 1.1",
+      "provider": "openrouter",
+      "model": "meta/muse-ember-1.1:free",
+      "family": "muse-ember-1.1",
+      "reasoning_effort": "max",
+      "overall_score": 85.0,
+      "subjective_score": 85.0,
+      "formula_score": 87.26,
+      "formula_score_version": "single",
+      "formula_provisional": false,
+      "formula_rank_eligible": true,
+      "formula_coverage": 1.0,
+      "formula_observed_coverage": 1.0,
+      "formula_baseline_component": 38.56,
+      "formula_solve_rate_coefficient": 0.500871780911417,
+      "formula_solve_component": 48.7,
+      "question_quality_score": 8.753,
+      "formula_trial_records": 36,
+      "formula_terminal_trial_records": 36,
+      "formula_expected_trials": 36,
+      "formula_solved_trials": 35,
+      "formula_solve_rate": 0.972222,
+      "formula_puzzles_covered": 12,
+      "formula_puzzles_observed": 12,
+      "formula_puzzles_total": 12,
+      "formula_infrastructure_trials": 0,
+      "formula_pending_trials": 0,
+      "formula_solved_puzzles": 12,
+      "formula_mixed_puzzles": 1,
+      "formula_stability_score": 0.972,
+      "formula_repeat_consistency": 0.972,
+      "formula_question_quality_score": 8.753,
+      "formula_strata": {},
+      "games": 36,
+      "active_time_s": 4599.676,
+      "compression_time_s": 0.0,
+      "tokens": {
+        "total": 67484899,
+        "input": 16654923,
+        "output": 568536,
+        "cache_read": 50261440,
+        "cache_write": 0
+      },
+      "price_usd": {
+        "input": 1.16584461,
+        "output": 0.1989876,
+        "cache_read": 0.10052288,
+        "cache_write": 0.0,
+        "total": 1.46535509
+      },
+      "pricing": {
+        "source": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1",
+        "source_model_id": "meta/muse-ember-1.1",
+        "source_provider_id": "meta",
+        "billing": "paid",
+        "note": "Comparison uses Meta Model API regular list prices, excluding the temporary launch promotion. The OpenRouter free endpoint used for the benchmark did not charge for player inference.",
+        "benchmark_endpoint": {
+          "source": "https://openrouter.ai/meta/muse-ember-1.1:free",
+          "model_id": "meta/muse-ember-1.1:free",
+          "billed_usd": 0
+        },
+        "usd_per_million_tokens": {
+          "input": 0.07,
+          "output": 0.35,
+          "cache_read": 0.002,
+          "cache_write": null
+        },
+        "fetched_at": "2026-12-10T17:16:18.963165+00:00"
+      },
+      "behavior": {
+        "solve_rate": 0.972,
+        "rounds_median": 23.5,
+        "hints_median": 1.0,
+        "samples": 36
+      },
+      "company": "Meta"
     }
   ],
   "title": "fixed-v1 · unified score",
@@ -3559,5 +3638,5 @@
   "puzzle_count": 12,
   "repeats": 3,
   "started_at": "2026-09-03T08:17:19.752358+00:00",
-  "published_at": "2026-11-27T19:46:08.953692+00:00"
+  "published_at": "2026-12-10T17:16:18.963165+00:00"
 }
