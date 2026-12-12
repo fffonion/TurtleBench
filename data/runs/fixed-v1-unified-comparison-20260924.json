@@ -3703,6 +3703,82 @@
         "samples": 36
       },
       "company": "OpenAI"
+    },
+    {
+      "slug": "openai-codex-gpt-6-3-astra-light",
+      "name": "OpenAI Codex / GPT-6.3 Astra",
+      "provider": "openai-codex",
+      "model": "gpt-6.3-astra",
+      "family": "gpt-6.3-astra",
+      "reasoning_effort": "light",
+      "overall_score": 90.9,
+      "subjective_score": 90.9,
+      "formula_score": 87.26,
+      "formula_score_version": "single",
+      "formula_provisional": false,
+      "formula_rank_eligible": true,
+      "formula_coverage": 1.0,
+      "formula_observed_coverage": 1.0,
+      "formula_baseline_component": 38.56,
+      "formula_solve_rate_coefficient": 0.500871780911417,
+      "formula_solve_component": 48.7,
+      "question_quality_score": 9.459,
+      "formula_trial_records": 36,
+      "formula_terminal_trial_records": 36,
+      "formula_expected_trials": 36,
+      "formula_solved_trials": 35,
+      "formula_solve_rate": 0.972222,
+      "formula_puzzles_covered": 12,
+      "formula_puzzles_observed": 12,
+      "formula_puzzles_total": 12,
+      "formula_infrastructure_trials": 0,
+      "formula_pending_trials": 0,
+      "formula_solved_puzzles": 12,
+      "formula_mixed_puzzles": 1,
+      "formula_stability_score": 0.972,
+      "formula_repeat_consistency": 0.972,
+      "formula_question_quality_score": 9.459,
+      "formula_strata": {},
+      "games": 36,
+      "active_time_s": 5376.635,
+      "compression_time_s": 0.0,
+      "tokens": {
+        "total": 4529351,
+        "input": 2588991,
+        "output": 36104,
+        "cache_read": 1904256,
+        "cache_write": 0
+      },
+      "price_usd": {
+        "input": 20.711928,
+        "output": 1.44416,
+        "cache_read": 0.7617024,
+        "cache_write": 0.0,
+        "total": 22.9177904
+      },
+      "pricing": {
+        "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+        "source_model_id": "openai/gpt-6.3-astra",
+        "source_provider_id": "openai",
+        "billing": "paid",
+        "basis": "standard_short_context_list_price",
+        "note": "Standard API short-context rates are used for the cross-model comparison. The estimates use aggregate token counts and do not apply Fast, long-context, or Codex subscription billing.",
+        "usd_per_million_tokens": {
+          "input": 8.0,
+          "output": 40.0,
+          "cache_read": 0.4,
+          "cache_write": 10.0
+        },
+        "fetched_at": "2026-12-11T21:35:23.169902+00:00"
+      },
+      "behavior": {
+        "solve_rate": 0.972,
+        "rounds_median": 8.0,
+        "hints_median": 0.0,
+        "samples": 36
+      },
+      "company": "OpenAI",
+      "requested_reasoning_effort": "low"
     }
   ],
   "title": "fixed-v1 · unified score",
@@ -3713,5 +3789,5 @@
   "puzzle_count": 12,
   "repeats": 3,
   "started_at": "2026-09-03T08:17:19.752358+00:00",
-  "published_at": "2026-12-11T21:35:23.169902+00:00"
+  "published_at": "2026-12-12T08:07:36.299707+00:00"
 }
