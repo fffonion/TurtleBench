@@ -1,5 +1,5 @@
 const LANGUAGE_STORAGE_KEY = "turtlebench-language";
-const DATA_CACHE_BUSTER = "astra-6-3-light-20261212T080736Z";
+const DATA_CACHE_BUSTER = "minimax-m4-20261217T184136Z";
 
 const MESSAGES = {
   zh: {
